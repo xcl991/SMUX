@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMUX · Monitoring Server</title>
+  <link rel="stylesheet" href="/app.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>SMUX</strong><small>SYSTEM MONITORING UNIVERSAL X-TION</small></div></div>
+    <p id="status" data-state="pending" role="status">Menghubungkan</p>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="overview">
+      <div><h1 id="overview">Ringkasan server</h1><p>VPS Linux <span aria-hidden="true">·</span> Uptime <strong id="uptime">—</strong></p></div>
+      <div class="refresh"><label for="range">Rentang grafik</label><select id="range"><option value="900">15 menit</option><option value="3600" selected>1 jam</option></select></div>
+    </section>
+    <section class="grid" aria-label="Metrik server">
+      <article class="card cpu"><h2>CPU</h2><strong class="value" id="cpu">—</strong><p class="detail">Penggunaan seluruh inti</p><canvas id="cpu-chart" aria-label="Grafik penggunaan CPU" role="img"></canvas></article>
+      <article class="card ram"><h2>RAM</h2><strong class="value" id="ram">—</strong><p class="detail" id="ram-detail">Memori terpakai</p><canvas id="ram-chart" aria-label="Grafik penggunaan RAM" role="img"></canvas></article>
+      <article class="card disk"><h2>Disk</h2><strong class="value" id="disk">—</strong><p class="detail" id="disk-detail">Partisi root /</p><canvas id="disk-chart" aria-label="Grafik penggunaan disk" role="img"></canvas></article>
+      <article class="card net"><h2>Jaringan</h2><strong class="value" id="rx">—</strong><p class="detail"><span class="receive">↓ Unduh</span> <span class="send">↑ Unggah <strong id="tx">—</strong></span></p><canvas id="net-chart" aria-label="Grafik kecepatan unduh dan unggah" role="img"></canvas></article>
+    </section>
+    <footer><span id="updated">Menunggu sampel</span><span>Interval 5 detik</span></footer>
+  </main>
+</body>
+</html>
