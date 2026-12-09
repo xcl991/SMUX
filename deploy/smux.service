@@ -1,0 +1,19 @@
+[Unit]
+Description=SMUX server monitoring
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/smux
+Environment=SMUX_BIND=127.0.0.1:8080
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target
