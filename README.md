@@ -2,13 +2,13 @@
 
 **SYSTEM MONITORING UNIVERSAL X-TION**
 
-Panel self-hosted untuk memantau VPS Linux. Dashboard menampilkan CPU, RAM, kapasitas partisi root, laju unduh dan unggah, serta uptime. Pilih grafik untuk 15 menit atau 1 jam.
+SMUX is a lightweight, self-hosted monitoring dashboard for a single Linux server. It shows CPU and memory usage, root filesystem usage, download and upload rates, and system uptime. The dashboard offers 15-minute and one-hour charts.
 
-SMUX dikompilasi menjadi satu biner Rust dengan aset web tertanam. Kolektor membaca `/proc` dan menjalankan `df` setiap lima detik. Riwayat dibatasi 720 sampel di RAM dan dimulai ulang saat proses restart. Statistik jaringan menjumlahkan antarmuka non-loopback, sehingga bridge dan antarmuka virtual dapat menghitung lalu lintas yang sama. Versi ini memantau host Linux tempat SMUX berjalan. Perbandingan penggunaan sumber daya dengan panel Go memerlukan benchmark pada kondisi yang setara.
+SMUX ships as a single Rust binary with embedded web assets. It reads metrics from `/proc` and runs `df` every five seconds. It keeps up to 720 samples in memory and starts a new history on restart. Network totals include all non-loopback interfaces. Bridges and virtual interfaces can count the same traffic more than once.
 
-## Jalankan di Linux
+## Run on Linux
 
-Pasang Rust 1.70 atau lebih baru dan pastikan `df` tersedia di `/usr/bin/df`.
+Install Rust 1.70 or newer and make sure `df` is available at `/usr/bin/df`.
 
 ```sh
 cargo test --locked
@@ -16,9 +16,9 @@ cargo build --release --locked
 ./target/release/smux
 ```
 
-Buka `http://127.0.0.1:8080`. Ubah port melalui `SMUX_BIND=127.0.0.1:8081` bila diperlukan. Endpoint `/healthz` memeriksa respons HTTP dan `/api/samples` menyediakan riwayat JSON.
+Open `http://127.0.0.1:8080`. To use a different port, start SMUX with `SMUX_BIND=127.0.0.1:8081`. The `/healthz` endpoint checks that the HTTP server responds, and `/api/samples` returns the sample history as JSON.
 
-## Jalankan sebagai layanan systemd
+## Run as a systemd service
 
 ```sh
 sudo install -m 0755 target/release/smux /usr/local/bin/smux
@@ -29,16 +29,16 @@ sudo systemctl status smux
 curl -fsS http://127.0.0.1:8080/healthz
 ```
 
-Untuk akses privat dari komputer lain, buka tunnel SSH lalu akses `http://127.0.0.1:8080` di browser lokal.
+For private access from another machine, open an SSH tunnel and visit `http://127.0.0.1:8080` in your local browser.
 
 ```sh
 ssh -N -L 8080:127.0.0.1:8080 USER@SERVER
 ```
 
-Untuk akses melalui domain, arahkan reverse proxy ke `127.0.0.1:8080` dan terapkan HTTPS serta autentikasi pada semua rute. SMUX membatasi alamat bind ke loopback dan mengandalkan tunnel atau reverse proxy untuk autentikasi.
+For access through a domain, point a reverse proxy at `127.0.0.1:8080` and enable HTTPS and authentication on every route. SMUX binds to loopback and relies on the SSH tunnel or reverse proxy for authentication.
 
-## Referensi
+## References
 
-- [Beszel](https://github.com/henrygd/beszel) untuk pemantauan ringan dan riwayat metrik
-- [Komari](https://github.com/komari-monitor/komari) untuk ringkasan server yang mudah dipindai
-- [Nezha](https://github.com/nezhahq/nezha) untuk pemantauan self-hosted
+- [Beszel](https://github.com/henrygd/beszel) for lightweight monitoring and historical metrics
+- [Komari](https://github.com/komari-monitor/komari) for an easy-to-scan server overview
+- [Nezha](https://github.com/nezhahq/nezha) for self-hosted monitoring
