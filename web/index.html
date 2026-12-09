@@ -3,27 +3,58 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SMUX · Server Monitoring</title>
+  <title>SMUX · Fleet Monitor</title>
   <link rel="stylesheet" href="/app.css">
-  <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="top">
-    <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>SMUX</strong><small>SYSTEM MONITORING UNIVERSAL X-TION</small></div></div>
-    <p id="status" data-state="pending" role="status">Connecting</p>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>SMUX</h1>
+        <p>fleet monitor</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="range" role="tablist" aria-label="Time range">
+        <button class="range-btn is-active" data-range="180" role="tab">15m</button>
+        <button class="range-btn" data-range="720" role="tab">1h</button>
+      </div>
+      <span class="pulse" id="pulse" title="Live">live</span>
+      <nav class="links">
+        <a href="/gw/admin">Admin</a>
+        <a href="/gw/logout">Sign out</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <section class="intro" aria-labelledby="overview">
-      <div><h1 id="overview">Server overview</h1><p>Linux VPS <span aria-hidden="true">·</span> Uptime <strong id="uptime">—</strong></p></div>
-      <div class="refresh"><label for="range">Chart range</label><select id="range"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option></select></div>
-    </section>
-    <section class="grid" aria-label="Server metrics">
-      <article class="card cpu"><h2>CPU</h2><strong class="value" id="cpu">—</strong><p class="detail">Usage across all cores</p><canvas id="cpu-chart" aria-label="CPU usage chart" role="img"></canvas></article>
-      <article class="card ram"><h2>RAM</h2><strong class="value" id="ram">—</strong><p class="detail" id="ram-detail">Memory used</p><canvas id="ram-chart" aria-label="Memory usage chart" role="img"></canvas></article>
-      <article class="card disk"><h2>Disk</h2><strong class="value" id="disk">—</strong><p class="detail" id="disk-detail">Root filesystem /</p><canvas id="disk-chart" aria-label="Disk usage chart" role="img"></canvas></article>
-      <article class="card net"><h2>Network</h2><strong class="value" id="rx">—</strong><p class="detail"><span class="receive">↓ Download</span> <span class="send">↑ Upload <strong id="tx">—</strong></span></p><canvas id="net-chart" aria-label="Download and upload speed chart" role="img"></canvas></article>
-    </section>
-    <footer><span id="updated">Waiting for samples</span><span>Samples every 5 seconds</span></footer>
+
+  <section class="summary" id="summary" aria-label="Fleet summary"></section>
+
+  <main class="grid" id="grid" aria-live="polite">
+    <div class="empty" id="empty">
+      <div class="spinner" aria-hidden="true"></div>
+      <p>Connecting to the fleet…</p>
+    </div>
   </main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title">—</h2>
+          <p id="modal-sub" class="muted"></p>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span id="foot-status">—</span>
+  </footer>
+
+  <script src="/app.js" defer></script>
 </body>
 </html>
