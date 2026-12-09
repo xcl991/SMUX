@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SMUX · Monitoring Server</title>
+  <title>SMUX · Server Monitoring</title>
   <link rel="stylesheet" href="/app.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="brand"><span class="mark" aria-hidden="true">S</span><div><strong>SMUX</strong><small>SYSTEM MONITORING UNIVERSAL X-TION</small></div></div>
-    <p id="status" data-state="pending" role="status">Menghubungkan</p>
+    <p id="status" data-state="pending" role="status">Connecting</p>
   </header>
   <main>
     <section class="intro" aria-labelledby="overview">
-      <div><h1 id="overview">Ringkasan server</h1><p>VPS Linux <span aria-hidden="true">·</span> Uptime <strong id="uptime">—</strong></p></div>
-      <div class="refresh"><label for="range">Rentang grafik</label><select id="range"><option value="900">15 menit</option><option value="3600" selected>1 jam</option></select></div>
+      <div><h1 id="overview">Server overview</h1><p>Linux VPS <span aria-hidden="true">·</span> Uptime <strong id="uptime">—</strong></p></div>
+      <div class="refresh"><label for="range">Chart range</label><select id="range"><option value="900">15 minutes</option><option value="3600" selected>1 hour</option></select></div>
     </section>
-    <section class="grid" aria-label="Metrik server">
-      <article class="card cpu"><h2>CPU</h2><strong class="value" id="cpu">—</strong><p class="detail">Penggunaan seluruh inti</p><canvas id="cpu-chart" aria-label="Grafik penggunaan CPU" role="img"></canvas></article>
-      <article class="card ram"><h2>RAM</h2><strong class="value" id="ram">—</strong><p class="detail" id="ram-detail">Memori terpakai</p><canvas id="ram-chart" aria-label="Grafik penggunaan RAM" role="img"></canvas></article>
-      <article class="card disk"><h2>Disk</h2><strong class="value" id="disk">—</strong><p class="detail" id="disk-detail">Partisi root /</p><canvas id="disk-chart" aria-label="Grafik penggunaan disk" role="img"></canvas></article>
-      <article class="card net"><h2>Jaringan</h2><strong class="value" id="rx">—</strong><p class="detail"><span class="receive">↓ Unduh</span> <span class="send">↑ Unggah <strong id="tx">—</strong></span></p><canvas id="net-chart" aria-label="Grafik kecepatan unduh dan unggah" role="img"></canvas></article>
+    <section class="grid" aria-label="Server metrics">
+      <article class="card cpu"><h2>CPU</h2><strong class="value" id="cpu">—</strong><p class="detail">Usage across all cores</p><canvas id="cpu-chart" aria-label="CPU usage chart" role="img"></canvas></article>
+      <article class="card ram"><h2>RAM</h2><strong class="value" id="ram">—</strong><p class="detail" id="ram-detail">Memory used</p><canvas id="ram-chart" aria-label="Memory usage chart" role="img"></canvas></article>
+      <article class="card disk"><h2>Disk</h2><strong class="value" id="disk">—</strong><p class="detail" id="disk-detail">Root filesystem /</p><canvas id="disk-chart" aria-label="Disk usage chart" role="img"></canvas></article>
+      <article class="card net"><h2>Network</h2><strong class="value" id="rx">—</strong><p class="detail"><span class="receive">↓ Download</span> <span class="send">↑ Upload <strong id="tx">—</strong></span></p><canvas id="net-chart" aria-label="Download and upload speed chart" role="img"></canvas></article>
     </section>
-    <footer><span id="updated">Menunggu sampel</span><span>Interval 5 detik</span></footer>
+    <footer><span id="updated">Waiting for samples</span><span>Samples every 5 seconds</span></footer>
   </main>
 </body>
 </html>
