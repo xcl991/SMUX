@@ -1,0 +1,20 @@
+name: Linux validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - name: Smoke test
+        run: |
+          target/release/smux &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/healthz
+          curl -fsS http://127.0.0.1:8080/ | grep -q SMUX
+          sleep 6
+          curl -fsS http://127.0.0.1:8080/api/samples | jq -e 'length >= 2 and (last | .cpu >= 0 and .memTotal > 0 and .diskTotal > 0 and .uptime > 0)'
