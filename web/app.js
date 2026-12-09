@@ -1,8 +1,8 @@
 "use strict";
 
 const element = (id) => document.getElementById(id);
-const number = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 1 });
-const clock = new Intl.DateTimeFormat("id-ID", { timeStyle: "medium" });
+const number = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
+const clock = new Intl.DateTimeFormat("en-US", { timeStyle: "medium" });
 const colors = ["#5ee6b3", "#baabff"];
 let samples = [];
 
@@ -97,9 +97,9 @@ function draw() {
   element("tx").textContent = rate(latest.tx);
   const uptime = latest.uptime;
   element("uptime").textContent = Number.isFinite(uptime)
-    ? Math.floor(uptime / 86400) + "h " + Math.floor(uptime / 3600 % 24) + "j " + Math.floor(uptime / 60 % 60) + "m"
+    ? Math.floor(uptime / 86400) + "d " + Math.floor(uptime / 3600 % 24) + "h " + Math.floor(uptime / 60 % 60) + "m"
     : "—";
-  element("updated").textContent = "Sampel terakhir " + clock.format(latest.time * 1000);
+  element("updated").textContent = "Last sample at " + clock.format(latest.time * 1000);
 }
 
 function status(state, label) {
@@ -116,12 +116,12 @@ async function refresh() {
     if (!result.ok) throw new Error("HTTP " + result.status);
     samples = await result.json();
     const latest = samples.at(-1);
-    if (!latest) status("pending", "Menunggu sampel");
-    else if (Date.now() / 1000 - latest.time > 20) status("offline", "Sampel terlambat");
-    else status("online", "Aktif");
+    if (!latest) status("pending", "Waiting for samples");
+    else if (Date.now() / 1000 - latest.time > 20) status("offline", "Metrics are stale");
+    else status("online", "Online");
     draw();
   } catch {
-    status("offline", "Koneksi terputus");
+    status("offline", "Connection lost");
   } finally {
     clearTimeout(timeout);
     setTimeout(refresh, 5000);
