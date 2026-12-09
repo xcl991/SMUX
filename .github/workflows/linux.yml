@@ -9,12 +9,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: cargo test --locked
       - run: cargo build --locked --release
-      - name: Smoke test
+      - name: Smoke test (hub)
         run: |
-          target/release/smux &
+          SMUX_SELF_NODE=ci target/release/smux &
           pid=$!
           trap 'kill "$pid"' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:8080/healthz
           curl -fsS http://127.0.0.1:8080/ | grep -q SMUX
-          sleep 6
-          curl -fsS http://127.0.0.1:8080/api/samples | jq -e 'length >= 2 and (last | .cpu >= 0 and .memTotal > 0 and .diskTotal > 0 and .uptime > 0)'
+          curl -fsS http://127.0.0.1:8080/agent/manifest | jq -e '.sha256 | length == 64'
+          sleep 8
+          curl -fsS http://127.0.0.1:8080/api/nodes | jq -e '.nodes | length >= 1 and (.[0].history | length >= 2 and (last | .cpu >= 0 and .memTotal > 0 and .diskTotal > 0 and .uptime > 0))'

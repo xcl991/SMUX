@@ -1,0 +1,27 @@
+[Unit]
+Description=SMUX auth gateway (login in front of the dashboard)
+After=network.target smux.service
+Wants=smux.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/smux-gateway/gateway.py
+Environment=SMUX_GW_BIND_HOST=127.0.0.1
+Environment=SMUX_GW_BIND_PORT=9090
+Environment=SMUX_UPSTREAM_HOST=127.0.0.1
+Environment=SMUX_UPSTREAM_PORT=8080
+Environment=SMUX_GW_STATE=/var/lib/smux-gateway
+DynamicUser=yes
+StateDirectory=smux-gateway
+StateDirectoryMode=0700
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

@@ -1,17 +1,19 @@
 [Unit]
-Description=SMUX server monitoring
+Description=SMUX monitoring hub
 After=network.target
 
 [Service]
 Type=simple
 ExecStart=/usr/local/bin/smux
 Environment=SMUX_BIND=127.0.0.1:8080
+Environment=SMUX_MODE=hub
+# SMUX_INGEST_TOKEN=... and SMUX_SELF_NODE=... live here (0600):
+EnvironmentFile=/etc/smux/hub.env
 DynamicUser=yes
 NoNewPrivileges=yes
 ProtectSystem=strict
 ProtectHome=yes
 PrivateTmp=yes
-PrivateDevices=yes
 Restart=on-failure
 RestartSec=3s
 
